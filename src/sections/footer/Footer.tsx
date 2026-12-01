@@ -1,13 +1,88 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState } from "react";
 import Link from "next/link";
 
-/* =========================================================================
-   STRICT FONT COMPLIANCE:
-   Only EB Garamond (font-serif), Poppins (font-sans), and Arial Narrow (font-narrow).
-   No other fonts are allowed.
-   ========================================================================= */
+interface ContactLink {
+  num: string;
+  label: string;
+  value: string;
+  href: string;
+  isExternal?: boolean;
+  canCopy?: boolean;
+  icon: (props: { className?: string }) => React.JSX.Element;
+}
+
+const contactLinks: ContactLink[] = [
+  {
+    num: "01",
+    label: "linkedin",
+    value: "rafi maulana firdaus",
+    href: "https://linkedin.com/in/rafimlnf",
+    isExternal: true,
+    icon: ({ className }) => (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <rect x="2" y="2" width="20" height="20" rx="4" ry="4" />
+        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+        <rect x="2" y="9" width="4" height="12" />
+        <circle cx="4" cy="4" r="2" />
+      </svg>
+    ),
+  },
+  {
+    num: "02",
+    label: "github",
+    value: "rafimlnf",
+    href: "https://github.com/rafimlnf",
+    isExternal: true,
+    icon: ({ className }) => (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+      </svg>
+    ),
+  },
+  {
+    num: "03",
+    label: "instagram",
+    value: "@rafimlnf",
+    href: "https://instagram.com/rafimlnf",
+    isExternal: true,
+    icon: ({ className }) => (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+      </svg>
+    ),
+  },
+  {
+    num: "04",
+    label: "gmail",
+    value: "rafimaulanaf03@gmail.com",
+    href: "mailto:rafimaulanaf03@gmail.com",
+    canCopy: true,
+    icon: ({ className }) => (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+        <polyline points="22,6 12,13 2,6" />
+      </svg>
+    ),
+  },
+  {
+    num: "05",
+    label: "discord",
+    value: "xenithgg",
+    href: "#",
+    canCopy: true,
+    icon: ({ className }) => (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <path d="M18 6h0a14.5 14.5 0 0 0-4-1.2 11.5 11.5 0 0 0-.5 1.2 13.5 13.5 0 0 0-4 0 11.5 11.5 0 0 0-.5-1.2A14.5 14.5 0 0 0 5 6 15 15 0 0 0 2 17a15 15 0 0 0 5 2.5 11.5 11.5 0 0 0 1-1.6 9.5 9.5 0 0 1-1.6-.8l.4-.3a12.5 12.5 0 0 0 10.4 0l.4.3a9.5 9.5 0 0 1-1.6.8 11.5 11.5 0 0 0 1 1.6A15 15 0 0 0 21 17 15 15 0 0 0 18 6z" />
+        <circle cx="8.5" cy="12" r="1.5" fill="currentColor" stroke="none" />
+        <circle cx="15.5" cy="12" r="1.5" fill="currentColor" stroke="none" />
+      </svg>
+    ),
+  },
+];
 
 export default function Footer() {
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
@@ -17,293 +92,102 @@ export default function Footer() {
     setCopiedKey(key);
     setTimeout(() => {
       setCopiedKey((prev) => (prev === key ? null : prev));
-    }, 2200);
-  };
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    }, 2000);
   };
 
   return (
     <footer
       id="footer"
-      className="relative w-full overflow-hidden border-t border-neutral-800/80 dark:border-neutral-800/80 light:border-neutral-200 bg-neutral-950 dark:bg-neutral-950 light:bg-neutral-50 transition-colors duration-300"
+      className="relative w-full font-narrow lowercase overflow-hidden border-t border-neutral-800/80 dark:border-neutral-800/80 light:border-neutral-200 bg-neutral-950 dark:bg-neutral-950 light:bg-neutral-50 transition-colors duration-300"
     >
-      {/* ── MAIN CONTENT CONTAINER ─────────────────────────────────── */}
-      <div className="max-w-5xl mx-auto px-6 sm:px-8 md:px-12 pt-14 pb-12">
-
-        {/* Big Editorial Headline with Character Flicker Entrance */}
-        <div className="py-12 sm:py-16">
-          <div className="flex flex-col gap-4">
-
-            <h2 className="font-serif italic text-4xl sm:text-6xl md:text-7xl font-normal tracking-tight text-neutral-100 dark:text-neutral-100 light:text-neutral-900 leading-[1.08] max-w-3xl">
-              Let's build something extraordinary together.
-            </h2>
-
-            <p className="font-narrow text-sm sm:text-base text-neutral-400 dark:text-neutral-400 light:text-neutral-600 max-w-xl mt-2 leading-relaxed">
-              Have a concept in mind, an engineering problem to solve, or just want to chat about web technology? Feel free to reach out anytime.
-            </p>
-          </div>
+      <div className="max-w-7xl mx-auto px-6 sm:px-10 md:px-16 lg:px-20 pt-16 sm:pt-20 md:pt-24 pb-14">
+        {/* ── BIG TITLE: let's connect. ─────────────────────────── */}
+        <div className="mb-14 sm:mb-20">
+          <h2 className="font-narrow font-normal italic tracking-tight leading-[0.92] select-none text-6xl sm:text-7xl md:text-8xl lg:text-9xl lowercase">
+            {/* Baris 1: let's */}
+            <span className="block text-neutral-100 dark:text-neutral-100 light:text-neutral-900">
+              let&apos;s
+            </span>
+            {/* Baris 2: connect. (Gradasi warna Prism) */}
+            <span className="block prism-gradient-text mt-1 sm:mt-2">
+              connect.
+            </span>
+          </h2>
         </div>
 
-        {/* ── INTERACTIVE COLORED CONTACT & SOCIAL CARDS ─────────── */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 pt-2 pb-14">
-          {/* 1. GMAIL (PROMINENT OFFICIAL 4-COLOR) */}
-          <div className="group relative rounded-2xl p-5 border border-neutral-800/90 dark:border-neutral-800/90 light:border-neutral-200 bg-neutral-900/40 dark:bg-neutral-900/40 light:bg-white transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-red-500/50 hover:shadow-[0_10px_30px_rgba(234,67,53,0.12)]">
-            <div className="flex items-start justify-between gap-3">
-              <div className="flex items-center gap-3">
-                {/* Official Google Mail 4-Color Icon */}
-                <div className="w-10 h-10 rounded-xl bg-neutral-800/80 dark:bg-neutral-800/80 light:bg-neutral-100 flex items-center justify-center p-2 shadow-inner group-hover:scale-105 transition-transform duration-300">
-                  <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none">
-                    <path
-                      d="M22 6.5V17.5C22 18.88 20.88 20 19.5 20H17.5V11L12 15L6.5 11V20H4.5C3.12 20 2 18.88 2 17.5V6.5C2 5.12 3.12 4 4.5 4H5L12 9.5L19 4H19.5C20.88 4 22 5.12 22 6.5Z"
-                      fill="#EA4335"
-                    />
-                    <path
-                      d="M2 6.5C2 5.12 3.12 4 4.5 4H5L12 9.5L6.5 14L2 10.5V6.5Z"
-                      fill="#FBBC05"
-                    />
-                    <path
-                      d="M22 6.5C22 5.12 20.88 4 19.5 4H19L12 9.5L17.5 14L22 10.5V6.5Z"
-                      fill="#EA4335"
-                    />
-                    <path
-                      d="M2 10.5L6.5 14V20H4.5C3.12 20 2 18.88 2 17.5V10.5Z"
-                      fill="#4285F4"
-                    />
-                    <path
-                      d="M22 10.5L17.5 14V20H19.5C20.88 20 22 18.88 22 17.5V10.5Z"
-                      fill="#34A853"
-                    />
-                  </svg>
-                </div>
-                <div>
-                  <h3 className="font-sans text-xs uppercase tracking-wider text-neutral-400 dark:text-neutral-400 light:text-neutral-500 font-semibold">
-                    Gmail
-                  </h3>
-                  <p className="font-narrow text-sm text-neutral-100 dark:text-neutral-100 light:text-neutral-900 font-medium select-all">
-                    rafimaulanaf03@gmail.com
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2 mt-4 pt-3 border-t border-neutral-800/50 dark:border-neutral-800/50 light:border-neutral-100">
-              <button
-                type="button"
-                onClick={() => handleCopy("email", "rafimaulanaf03@gmail.com")}
-                className="font-narrow text-xs px-2.5 py-1.5 rounded-lg bg-neutral-800/70 hover:bg-neutral-700/80 dark:bg-neutral-800/70 dark:hover:bg-neutral-700/80 light:bg-neutral-100 light:hover:bg-neutral-200 text-neutral-200 dark:text-neutral-200 light:text-neutral-800 transition-colors flex items-center gap-1.5 cursor-pointer"
-              >
-                {copiedKey === "email" ? (
-                  <>
-                    <span className="text-emerald-400">✓</span>
-                    <span className="text-emerald-400 font-semibold">Copied!</span>
-                  </>
-                ) : (
-                  <>
-                    <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                    </svg>
-                    <span>Copy</span>
-                  </>
-                )}
-              </button>
-
-              <a
-                href="mailto:rafimaulanaf03@gmail.com"
-                className="font-narrow text-xs px-2.5 py-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/20 transition-colors flex items-center gap-1 ml-auto"
-              >
-                <span>Compose</span>
-                <span>↗</span>
-              </a>
-            </div>
-          </div>
-
-          {/* 2. LINKEDIN (OFFICIAL BLUE) */}
-          <Link
-            href="https://linkedin.com/in/rafimlnf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group relative rounded-2xl p-5 border border-neutral-800/90 dark:border-neutral-800/90 light:border-neutral-200 bg-neutral-900/40 dark:bg-neutral-900/40 light:bg-white transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-[#0A66C2]/60 hover:shadow-[0_10px_30px_rgba(10,102,194,0.15)] flex flex-col justify-between"
-          >
-            <div className="flex items-start justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[#0A66C2]/15 flex items-center justify-center p-2 shadow-inner group-hover:scale-105 transition-transform duration-300">
-                  <svg viewBox="0 0 24 24" className="w-6 h-6" fill="#0A66C2">
-                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
-                  </svg>
-                </div>
-                <div>
-                  <h3 className="font-sans text-xs uppercase tracking-wider text-neutral-400 dark:text-neutral-400 light:text-neutral-500 font-semibold">
-                    LinkedIn
-                  </h3>
-                  <p className="font-narrow text-sm text-neutral-100 dark:text-neutral-100 light:text-neutral-900 font-medium">
-                    in/rafimlnf
-                  </p>
-                </div>
-              </div>
-              <span className="text-neutral-500 group-hover:text-[#0A66C2] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200">
-                ↗
-              </span>
-            </div>
-
-            <div className="flex items-center justify-between mt-4 pt-3 border-t border-neutral-800/50 dark:border-neutral-800/50 light:border-neutral-100">
-              <span className="font-narrow text-xs text-neutral-400">Professional Network</span>
-              <span className="font-narrow text-xs text-[#0A66C2] group-hover:underline">Connect</span>
-            </div>
-          </Link>
-
-          {/* 3. GITHUB (VIBRANT GRADIENT BADGE) */}
-          <Link
-            href="https://github.com/rafimlnf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group relative rounded-2xl p-5 border border-neutral-800/90 dark:border-neutral-800/90 light:border-neutral-200 bg-neutral-900/40 dark:bg-neutral-900/40 light:bg-white transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-purple-500/50 hover:shadow-[0_10px_30px_rgba(168,85,247,0.15)] flex flex-col justify-between"
-          >
-            <div className="flex items-start justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-purple-500/10 flex items-center justify-center p-2 shadow-inner group-hover:scale-105 transition-transform duration-300">
-                  <svg viewBox="0 0 24 24" className="w-6 h-6">
-                    <defs>
-                      <linearGradient id="gh-footer-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stopColor="#c084fc" />
-                        <stop offset="50%" stopColor="#818cf8" />
-                        <stop offset="100%" stopColor="#38bdf8" />
-                      </linearGradient>
-                    </defs>
-                    <path
-                      fill="url(#gh-footer-grad)"
-                      fillRule="evenodd"
-                      clipRule="evenodd"
-                      d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
-                    />
-                  </svg>
-                </div>
-                <div>
-                  <h3 className="font-sans text-xs uppercase tracking-wider text-neutral-400 dark:text-neutral-400 light:text-neutral-500 font-semibold">
-                    GitHub
-                  </h3>
-                  <p className="font-narrow text-sm text-neutral-100 dark:text-neutral-100 light:text-neutral-900 font-medium">
-                    github.com/rafimlnf
-                  </p>
-                </div>
-              </div>
-              <span className="text-neutral-500 group-hover:text-purple-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200">
-                ↗
-              </span>
-            </div>
-
-            <div className="flex items-center justify-between mt-4 pt-3 border-t border-neutral-800/50 dark:border-neutral-800/50 light:border-neutral-100">
-              <span className="font-narrow text-xs text-neutral-400">Open Source & Repos</span>
-              <span className="font-narrow text-xs text-purple-400 group-hover:underline">Explore</span>
-            </div>
-          </Link>
-
-          {/* 4. INSTAGRAM (VIBRANT SUNSET GRADIENT) */}
-          <Link
-            href="https://instagram.com/rafimlnf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group relative rounded-2xl p-5 border border-neutral-800/90 dark:border-neutral-800/90 light:border-neutral-200 bg-neutral-900/40 dark:bg-neutral-900/40 light:bg-white transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-[#e1306c]/50 hover:shadow-[0_10px_30px_rgba(225,48,108,0.15)] flex flex-col justify-between"
-          >
-            <div className="flex items-start justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-pink-500/10 flex items-center justify-center p-2 shadow-inner group-hover:scale-105 transition-transform duration-300">
-                  <svg viewBox="0 0 24 24" className="w-6 h-6">
-                    <defs>
-                      <radialGradient id="ig-footer-grad" cx="20%" cy="105%" r="130%">
-                        <stop offset="0%" stopColor="#fdf497" />
-                        <stop offset="5%" stopColor="#fdf497" />
-                        <stop offset="45%" stopColor="#fd5949" />
-                        <stop offset="60%" stopColor="#d6249f" />
-                        <stop offset="90%" stopColor="#285AEB" />
-                      </radialGradient>
-                    </defs>
-                    <path
-                      fill="url(#ig-footer-grad)"
-                      d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"
-                    />
-                  </svg>
-                </div>
-                <div>
-                  <h3 className="font-sans text-xs uppercase tracking-wider text-neutral-400 dark:text-neutral-400 light:text-neutral-500 font-semibold">
-                    Instagram
-                  </h3>
-                  <p className="font-narrow text-sm text-neutral-100 dark:text-neutral-100 light:text-neutral-900 font-medium">
-                    @rafimlnf
-                  </p>
-                </div>
-              </div>
-              <span className="text-neutral-500 group-hover:text-pink-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200">
-                ↗
-              </span>
-            </div>
-
-            <div className="flex items-center justify-between mt-4 pt-3 border-t border-neutral-800/50 dark:border-neutral-800/50 light:border-neutral-100">
-              <span className="font-narrow text-xs text-neutral-400">Visuals & Life</span>
-              <span className="font-narrow text-xs text-pink-400 group-hover:underline">Follow</span>
-            </div>
-          </Link>
-
-          {/* 5. DISCORD (OFFICIAL BLURPLE) */}
-          <div className="group relative rounded-2xl p-5 border border-neutral-800/90 dark:border-neutral-800/90 light:border-neutral-200 bg-neutral-900/40 dark:bg-neutral-900/40 light:bg-white transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-[#5865F2]/60 hover:shadow-[0_10px_30px_rgba(88,101,242,0.15)] flex flex-col justify-between">
-            <div className="flex items-start justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[#5865F2]/15 flex items-center justify-center p-2 shadow-inner group-hover:scale-105 transition-transform duration-300">
-                  <svg viewBox="0 0 24 24" className="w-6 h-6" fill="#5865F2">
-                    <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.894.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z" />
-                  </svg>
-                </div>
-                <div>
-                  <h3 className="font-sans text-xs uppercase tracking-wider text-neutral-400 dark:text-neutral-400 light:text-neutral-500 font-semibold">
-                    Discord
-                  </h3>
-                  <p className="font-narrow text-sm text-neutral-100 dark:text-neutral-100 light:text-neutral-900 font-medium">
-                    xenithgg
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div className="flex items-center justify-between mt-4 pt-3 border-t border-neutral-800/50 dark:border-neutral-800/50 light:border-neutral-100">
-              <span className="font-narrow text-xs text-neutral-400">Direct Chat</span>
-              <button
-                type="button"
-                onClick={() => handleCopy("discord", "xenithgg")}
-                className="font-narrow text-xs px-2 py-1 rounded bg-[#5865F2]/20 text-[#5865F2] hover:bg-[#5865F2]/30 transition-colors cursor-pointer"
-              >
-                {copiedKey === "discord" ? "Copied! ✓" : "Copy Tag"}
-              </button>
-            </div>
-          </div>
+        {/* ── SECTION HEADER LABEL ─────────────────────────────────── */}
+        <div className="mb-4">
+          <span className="font-narrow text-xs sm:text-sm tracking-[0.2em] lowercase text-neutral-400 dark:text-neutral-500 light:text-neutral-600">
+            reach out
+          </span>
         </div>
 
-        {/* ── BOTTOM CREDITS & SCROLL TO TOP ─────────────────────── */}
-        <div className="pt-8 border-t border-neutral-800/80 dark:border-neutral-800/80 light:border-neutral-200 flex flex-col sm:flex-row items-center justify-between gap-5">
-          <div className="flex flex-col sm:flex-row items-center sm:items-start gap-1 sm:gap-4 text-center sm:text-left">
-            <span className="font-narrow text-xs text-neutral-400 dark:text-neutral-400 light:text-neutral-600">
-              © {new Date().getFullYear()} Rafi Maulana. All rights reserved.
-            </span>
-            <span className="hidden sm:inline text-neutral-700 dark:text-neutral-700 light:text-neutral-300">
-              |
-            </span>
-            <span className="font-narrow text-xs text-neutral-500 dark:text-neutral-500 light:text-neutral-500">
-              Crafted with Next.js, Tailwind CSS & Motion
-            </span>
-          </div>
+        {/* ── MINIMALIST CONTACT LIST ──────────────────────────────── */}
+        <div className="border-t border-neutral-800/80 dark:border-neutral-800/80 light:border-neutral-300 divide-y divide-neutral-800/80 dark:divide-neutral-800/80 light:divide-neutral-300">
+          {contactLinks.map((item) => {
+            const Icon = item.icon;
 
-          {/* Interactive Back to Top Capsule Button */}
-          <button
-            type="button"
-            onClick={scrollToTop}
-            className="group flex items-center gap-2 px-4 py-2 rounded-full border border-neutral-700/60 dark:border-neutral-700/60 light:border-neutral-300 bg-neutral-900/60 dark:bg-neutral-900/60 light:bg-white text-neutral-300 dark:text-neutral-300 light:text-neutral-700 hover:text-white dark:hover:text-white light:hover:text-black hover:border-neutral-500 dark:hover:border-neutral-500 light:hover:border-neutral-400 transition-all duration-300 shadow-sm cursor-pointer"
-            aria-label="Back to top of page"
-          >
-            <span className="font-narrow text-xs uppercase tracking-wider">Back to Top</span>
-            <span className="w-5 h-5 rounded-full bg-neutral-800 dark:bg-neutral-800 light:bg-neutral-100 flex items-center justify-center text-xs group-hover:-translate-y-0.5 transition-transform duration-200">
-              ↑
-            </span>
-          </button>
+            const content = (
+              <div className="group flex items-center justify-between py-4 sm:py-5 px-1 sm:px-2 transition-colors duration-200 hover:bg-neutral-900/40 dark:hover:bg-neutral-900/40 light:hover:bg-neutral-200/40 cursor-pointer">
+                {/* Kiri: Nomor + Icon + Label */}
+                <div className="flex items-center gap-3 sm:gap-5 min-w-0">
+                  <span className="font-narrow text-xs sm:text-sm text-neutral-500 dark:text-neutral-500 light:text-neutral-400 w-5 sm:w-6 shrink-0">
+                    {item.num}
+                  </span>
+
+                  <span className="text-neutral-300 dark:text-neutral-300 light:text-neutral-700 group-hover:text-white dark:group-hover:text-white light:group-hover:text-black transition-colors shrink-0">
+                    <Icon className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
+                  </span>
+
+                  <span className="font-narrow font-medium text-sm sm:text-base text-neutral-100 dark:text-neutral-100 light:text-neutral-900 tracking-wide lowercase">
+                    {item.label}
+                  </span>
+                </div>
+
+                {/* Kanan: Value (username / email) + Feedback Status */}
+                <div className="flex items-center gap-2 pl-4 shrink-0">
+                  <span className="font-narrow text-sm sm:text-base text-neutral-400 dark:text-neutral-400 light:text-neutral-600 group-hover:text-neutral-200 dark:group-hover:text-neutral-200 light:group-hover:text-neutral-900 transition-colors lowercase">
+                    {copiedKey === item.label ? (
+                      <span className="text-emerald-400 font-medium">copied! ✓</span>
+                    ) : (
+                      item.value
+                    )}
+                  </span>
+                  {item.isExternal && (
+                    <span className="text-neutral-600 dark:text-neutral-600 light:text-neutral-400 text-xs transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                      ↗
+                    </span>
+                  )}
+                </div>
+              </div>
+            );
+
+            if (item.canCopy) {
+              return (
+                <button
+                  key={item.label}
+                  type="button"
+                  onClick={() => handleCopy(item.label, item.value)}
+                  className="w-full text-left"
+                  title={`click to copy ${item.label}`}
+                >
+                  {content}
+                </button>
+              );
+            }
+
+            return (
+              <Link
+                key={item.label}
+                href={item.href}
+                target={item.isExternal ? "_blank" : undefined}
+                rel={item.isExternal ? "noopener noreferrer" : undefined}
+                className="block w-full"
+              >
+                {content}
+              </Link>
+            );
+          })}
         </div>
       </div>
     </footer>

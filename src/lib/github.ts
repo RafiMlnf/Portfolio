@@ -56,12 +56,37 @@ export const REPO_KNOWLEDGE: Record<string, RepoIntelligence> = {
       "Sistem pemantauan status lini produksi manufaktur (Andon System) untuk divisi PPIC (Production Planning and Inventory Control). Mengatur broadcast visual status mesin, peringatan downtime real-time, monitoring target vs actual output pabrik secara terpusat.",
     techStack: ["Next.js", "TypeScript", "WebSocket / Realtime", "Lucide React", "Tailwind CSS", "Node.js Backend"],
   },
+  "andon-dashboard": {
+    title: "ANDON Dashboard",
+    category: "",
+    summary: "",
+    techStack: [],
+  },
+  "andon-line": {
+    title: "ANDON Line",
+    category: "",
+    summary: "",
+    techStack: [],
+  },
+  "kmma-web-mobile": {
+    title: "KMMA Web & Mobile",
+    category: "",
+    summary: "",
+    techStack: ["Dart", "Flutter", "Vite", "React", "MongoDB"],
+  },
+  digihub: {
+    title: "Digihub",
+    category: "Project Management & Team Telemetry",
+    summary:
+      "Platform web terpusat dan real-time untuk memantau progres aplikasi (Kanban, Timeline, Gantt, Tabel) serta aktivitas harian tim digitalisasi. Dilengkapi pencatatan kerja harian, pemantauan kontribusi per anggota, pengingat email, rekap otomatis terjadwal, dan ekspor Excel bulanan.",
+    techStack: ["Next.js", "PostgreSQL", "NestJS", "Prisma", "MinIO"],
+  },
   jigfixtures: {
     title: "Jig & Fixtures",
     category: "Manufacturing Enterprise System",
     summary:
       "Aplikasi enterprise private untuk inventory, maintenance lifecycle, kalibrasi, dan tracking utilisasi perkakas produksi Jig & Fixtures di lini manufaktur presisi tinggi. Mengoptimalkan availability alat kerja dan mencegah cacat assembly.",
-    techStack: ["TypeScript", "Next.js", "Enterprise Database", "Tailwind CSS", "REST API"],
+    techStack: ["Next.js", "PostgreSQL", "NestJS", "Prisma", "MinIO", "Jest"],
     previewImage: "/jig-system.png",
   },
   "mtm-map": {
@@ -70,13 +95,6 @@ export const REPO_KNOWLEDGE: Record<string, RepoIntelligence> = {
     summary:
       "Platform visual interaktif untuk pemetaan denah fasilitas pabrik, zona kerja, dan tracking koordinat shape poligon (.mtm file format). Memungkinkan visualisasi live posisi mesin, routing jalur logistik internal, dan inspeksi tata letak pabrik.",
     techStack: ["Next.js", "TypeScript", "HTML5 Canvas / SVG Vector", "Custom MTM Shape Engine", "Tailwind CSS"],
-  },
-  passwordmanager: {
-    title: "PasswordManager",
-    category: "Cybersecurity / Utility Tool",
-    summary:
-      "Aplikasi brankas kredensial lokal yang ringan dan aman. Mengimplementasikan generator password berkekuatan tinggi, enkripsi vault, dan tata kelola kredensial tanpa ketergantungan cloud pihak ketiga yang berat.",
-    techStack: ["JavaScript", "HTML5 Web Crypto", "Modern CSS", "Local Vault Storage"],
   },
   "capex-hub": {
     title: "CAPEX-HUB",
@@ -98,7 +116,7 @@ export const REPO_KNOWLEDGE: Record<string, RepoIntelligence> = {
     category: "Industrial Engineering Platform",
     summary:
       "Sistem standardisasi workflow manufaktur dan kalkulasi Methods-Time Measurement (MTM). Membantu industrial engineer mengukur waktu baku kerja operator, standard operating procedure (SOP), dan efisiensi lini perakitan.",
-    techStack: ["Next.js", "TypeScript", "Tailwind CSS", "PostCSS", "Enterprise API"],
+    techStack: ["Next.js"],
   },
   wiglesco: {
     title: "Wiglesco",
@@ -136,14 +154,14 @@ export const REPO_KNOWLEDGE: Record<string, RepoIntelligence> = {
     category: "Industrial Visualizer / Private System",
     summary:
       "Dashboard visualizer privat operasional untuk menyajikan status data manufaktur, efisiensi OEE, dan performa throughput secara real-time ke layar monitor lantai pabrik.",
-    techStack: ["TypeScript", "Next.js", "Tailwind CSS", "Industrial Protocol"],
+    techStack: ["Next.js", "PostgreSQL", "NestJS", "Prisma"],
   },
   "truck-weighting": {
     title: "Truck Scale",
     category: "Logistics Automation / Hardware Integration",
     summary:
       "Sistem pencatatan dan verifikasi timbangan armada truk logistik pabrik. Terhubung langsung dengan hardware jembatan timbang (weighbridge), kalkulasi berat kotor (gross), tara (tare), dan netto muatan secara otomatis tanpa manipulasi data.",
-    techStack: ["TypeScript", "PLpgSQL / PostgreSQL", "Hardware Serial Port", "Tailwind CSS"],
+    techStack: ["Next.js", "PostgreSQL", "NestJS", "Prisma", "MinIO"],
     previewImage: "/weightingflow.png",
   },
   portofolio: {
@@ -163,7 +181,7 @@ export const REPO_KNOWLEDGE: Record<string, RepoIntelligence> = {
     liveUrl: "https://solfeggio-analyzer.vercel.app",
   },
   elina: {
-    title: "ELINA",
+    title: "ELINA PKL Tracker Monitoring",
     category: "Educational Enterprise Web App",
     summary:
       "Platform komprehensif untuk tata kelola, logbook harian, dan evaluasi siswa Praktek Kerja Industri (Prakerin) di jurusan Elektronika Industri SMKN 2 Garut. Mengotomatiskan approval pembimbing industri dan rekap nilai sekolah.",
@@ -274,6 +292,9 @@ export async function getGitHubProjects(): Promise<GitHubProject[]> {
       "lab5web",
       "lab6web",
       "lab8web",
+      "kala",
+      "passwordmanager",
+      "password-manager",
     ]);
 
     // Filter repo:
@@ -371,7 +392,11 @@ export async function getGitHubProjects(): Promise<GitHubProject[]> {
           p.id === "dov" ||
           p.id === "elina" ||
           p.id === "konserku" ||
-          p.id === "ux-research-tool") &&
+          p.id === "ux-research-tool" ||
+          p.id === "andon-dashboard" ||
+          p.id === "andon-line" ||
+          p.id === "kmma-web-mobile" ||
+          p.id === "digihub") &&
         !existingIds.has(p.id)
     );
 

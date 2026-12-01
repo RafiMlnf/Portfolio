@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { motion } from "motion/react";
+import { motion, AnimatePresence } from "motion/react";
 import dynamic from "next/dynamic";
 
 const Noise = dynamic(() => import("@/components/Noise"), {
@@ -19,6 +19,39 @@ const navItems = [
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const [isVisible, setIsVisible] = useState(true);
+
+  // Matikan header ketika scroll masuk ke section experience (rect.top <= 80px)
+  useEffect(() => {
+    let ticking = false;
+
+    const handleScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          const exp = document.getElementById("experiences");
+          if (exp) {
+            const rect = exp.getBoundingClientRect();
+            const shouldShow = rect.top > 80;
+            setIsVisible(shouldShow);
+            if (!shouldShow) {
+              setIsOpen(false);
+            }
+          }
+          ticking = false;
+        });
+        ticking = true;
+      }
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+    };
+  }, []);
 
   useEffect(() => {
     const savedTheme = localStorage.getItem("theme") as "dark" | "light" | null;
@@ -50,29 +83,32 @@ export default function Header() {
   };
 
   return (
-    <motion.header
-      id="header"
-      initial={{ y: -30, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6, ease: "easeOut" }}
-      className="fixed top-0 left-0 right-0 z-50 pointer-events-none"
-    >
-      {/* Compact Optical Gradual Fading Blur Overlay */}
-      <div className="absolute top-0 left-0 right-0 h-24 sm:h-28 pointer-events-none overflow-hidden">
-        {/* Pure optical backdrop blur with tight compact falloff */}
-        <div className="absolute inset-0 backdrop-blur-xl [mask-image:linear-gradient(to_bottom,black_0%,black_35%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_0%,black_35%,transparent_100%)]" />
-        <div className="absolute inset-0 backdrop-blur-md [mask-image:linear-gradient(to_bottom,black_15%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_15%,transparent_100%)]" />
-        {/* Film grain noise overlay */}
-        <div className="absolute inset-0 opacity-20 [mask-image:linear-gradient(to_bottom,black_0%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_0%,transparent_100%)]">
-          <Noise
-            patternSize={250}
-            patternScaleX={1}
-            patternScaleY={1}
-            patternRefreshInterval={2}
-            patternAlpha={15}
-          />
-        </div>
-      </div>
+    <AnimatePresence>
+      {isVisible && (
+        <motion.header
+          id="header"
+          initial={{ y: -30, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          exit={{ y: -30, opacity: 0 }}
+          transition={{ duration: 0.35, ease: "easeInOut" }}
+          className="fixed top-0 left-0 right-0 z-50 pointer-events-none"
+        >
+          {/* Compact Optical Gradual Fading Blur Overlay */}
+          <div className="absolute top-0 left-0 right-0 h-24 sm:h-28 pointer-events-none overflow-hidden">
+            {/* Pure optical backdrop blur with tight compact falloff */}
+            <div className="absolute inset-0 backdrop-blur-md [mask-image:linear-gradient(to_bottom,black_0%,black_40%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_0%,black_40%,transparent_100%)]" />
+            {/* Film grain noise overlay */}
+            <div className="absolute inset-0 opacity-15 [mask-image:linear-gradient(to_bottom,black_0%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_0%,transparent_100%)]">
+              <Noise
+                patternSize={250}
+                patternScaleX={1}
+                patternScaleY={1}
+                patternRefreshInterval={4}
+                patternAlpha={15}
+                paused={!isVisible}
+              />
+            </div>
+          </div>
 
       <div className="relative z-10 w-full px-8 md:px-12 py-6 flex items-center justify-between pointer-events-auto">
         <nav className="hidden md:flex items-center gap-5 font-narrow">
@@ -92,7 +128,7 @@ export default function Header() {
           <button
             type="button"
             onClick={toggleTheme}
-            className="p-2 rounded-full border border-neutral-800/80 bg-black/20 dark:bg-black/20 light:bg-white/20 backdrop-blur-sm text-neutral-400 hover:text-foreground hover:border-neutral-600 transition-colors"
+            className="p-2 rounded-full border border-neutral-800/80 dark:border-neutral-800/80 light:border-neutral-300 bg-black/20 dark:bg-black/20 light:bg-white/80 backdrop-blur-sm text-neutral-400 dark:text-neutral-400 light:text-neutral-700 hover:text-foreground hover:border-neutral-600 dark:hover:border-neutral-600 light:hover:border-neutral-400 transition-colors"
             aria-label="Toggle Theme"
           >
             {theme === "dark" ? (
@@ -129,7 +165,7 @@ export default function Header() {
           <button
             type="button"
             onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden text-neutral-400 hover:text-foreground p-2"
+            className="md:hidden text-neutral-400 dark:text-neutral-400 light:text-neutral-700 hover:text-foreground p-2"
             aria-label="Toggle Menu"
           >
             <svg
@@ -159,19 +195,21 @@ export default function Header() {
       </div>
 
       {isOpen && (
-        <div className="md:hidden relative z-10 font-narrow bg-black/95 dark:bg-black/95 light:bg-white/95 border-b border-neutral-800 px-8 py-4 flex flex-col gap-4 pointer-events-auto">
+        <div className="md:hidden relative z-10 font-narrow bg-black/95 dark:bg-black/95 light:bg-white/95 border-b border-neutral-800 dark:border-neutral-800 light:border-neutral-200 px-8 py-4 flex flex-col gap-4 pointer-events-auto">
           {navItems.map((item) => (
             <a
               key={item.name}
               href={item.href}
               onClick={() => setIsOpen(false)}
-              className="text-base text-neutral-400 hover:text-white hover:translate-x-1 transition-all duration-200 text-left lowercase"
+              className="text-base text-neutral-400 dark:text-neutral-400 light:text-neutral-700 hover:text-white dark:hover:text-white light:hover:text-black hover:translate-x-1 transition-all duration-200 text-left lowercase"
             >
               {item.name}
             </a>
           ))}
         </div>
       )}
-    </motion.header>
+        </motion.header>
+      )}
+    </AnimatePresence>
   );
 }

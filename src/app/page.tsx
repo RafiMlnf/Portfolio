@@ -16,7 +16,7 @@ export default function Home() {
         <Hero />
 
         {/* Layered Content Sheet: Container yang meluncur naik dari bawah menutupi Hero & Header */}
-        <div className="relative z-20 w-full bg-[var(--background)] border-t border-neutral-800/80 overflow-hidden transition-colors duration-300">
+        <div className="relative z-20 w-full bg-[var(--background)] border-t border-neutral-800/80 dark:border-neutral-800/80 light:border-neutral-200 overflow-hidden transition-colors duration-300">
           <Profile />
 
           {/* Area Continuous Mulai dari Experience hingga Paling Bawah (Footer) */}

@@ -14,10 +14,10 @@ interface SongData {
 }
 
 const songDataList: SongData[] = [
+  { title: "Gemilang", videoSrc: "/videos/gemilang.mp4", bpm: 159 },
   { title: "Arteri",  videoSrc: "/videos/arteri.mp4", bpm: 182 },
   { title: "Gravits", videoSrc: "/videos/gravits.mp4", bpm: 151.2 },
   { title: "Bayangkan jika kita tidak menyerah", videoSrc: "/videos/bayangkan.mp4", bpm: 144, startTime: 129 },
-  { title: "Telenovia", videoSrc: "/videos/telenovia.mp4", bpm: 161 },
   { title: "Egosentris", bpm: 128 },
   { title: "Jigsaw Falling Into Place", videoSrc: "/videos/jigsaw.mp4", bpm: 166 },
   { title: "La Novela", bpm: 118 },
@@ -445,7 +445,7 @@ export default function Hero() {
                 ? "opacity-40"
                 : "opacity-0 pointer-events-none"
             }`}
-            style={{ mixBlendMode: "screen", transform: "translateZ(0)" }}
+            style={{ transform: "translateZ(0)" }}
           >
             <video
               ref={videoRef}
@@ -457,7 +457,7 @@ export default function Hero() {
           </div>
 
           {/* Noise overlay */}
-          <div className="absolute inset-0 pointer-events-none opacity-40 z-10">
+          <div className="absolute inset-0 pointer-events-none opacity-40 dark:opacity-40 light:opacity-15 z-10">
             <Noise
               patternSize={250}
               patternScaleX={1}
@@ -557,10 +557,10 @@ export default function Hero() {
           type="button"
           onClick={toggleWheel}
           aria-label="Toggle song list"
-          className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full border bg-neutral-900/60 dark:bg-neutral-900/60 light:bg-white/80 backdrop-blur-md flex items-center justify-center cursor-pointer shadow-sm transition-all duration-300 ${
+          className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full border backdrop-blur-md flex items-center justify-center cursor-pointer shadow-sm transition-all duration-300 ${
             isWheelOpen
-              ? "text-white dark:text-white light:text-neutral-900 border-neutral-400 dark:border-neutral-400 light:border-neutral-500 bg-neutral-800/80 dark:bg-neutral-800/80 light:bg-neutral-200/90 scale-105"
-              : "text-neutral-400 dark:text-neutral-400 light:text-neutral-600 border-neutral-700/60 dark:border-neutral-700/60 light:border-neutral-300 hover:text-white dark:hover:text-white light:hover:text-black hover:border-neutral-400 dark:hover:border-neutral-400 light:hover:border-neutral-600 hover:bg-neutral-800/80 dark:hover:bg-neutral-800/80 light:hover:bg-neutral-100"
+              ? "bg-neutral-800/80 dark:bg-neutral-800/80 light:bg-neutral-100 text-white dark:text-white light:text-neutral-900 border-neutral-400 dark:border-neutral-400 light:border-neutral-400 scale-105"
+              : "bg-neutral-900/60 dark:bg-neutral-900/60 light:bg-white/90 text-neutral-400 dark:text-neutral-400 light:text-neutral-600 border-neutral-700/60 dark:border-neutral-700/60 light:border-neutral-300 hover:text-white dark:hover:text-white light:hover:text-black hover:border-neutral-400 dark:hover:border-neutral-400 light:hover:border-neutral-500 hover:bg-neutral-800/80 dark:hover:bg-neutral-800/80 light:hover:bg-neutral-100"
           }`}
         >
           <svg className="w-3.5 h-3.5 sm:w-4 sm:h-4" viewBox="0 0 24 24" fill="currentColor">

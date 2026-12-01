@@ -71,7 +71,7 @@ const PosterCell = memo(function PosterCell({
     <div
       onMouseEnter={() => onEnter(idx)}
       onClick={() => onSelect(poster)}
-      className={`relative w-full h-full border-r border-b border-neutral-800 dark:border-neutral-800 light:border-neutral-300 group overflow-hidden transition-shadow duration-200 cursor-pointer bg-neutral-900 ${
+      className={`relative w-full h-full border-r border-b border-neutral-800 dark:border-neutral-800 light:border-neutral-300 group overflow-hidden transition-shadow duration-200 cursor-pointer bg-neutral-900 dark:bg-neutral-900 light:bg-neutral-100 ${
         isHovered ? "z-20 ring-1 ring-white/40 shadow-2xl" : "z-0"
       }`}
     >
@@ -302,7 +302,7 @@ export default function ProjectsClient({ initialProjects }: ProjectsClientProps)
                     "grid-template-columns 420ms cubic-bezier(0.2, 0.8, 0.2, 1), grid-template-rows 420ms cubic-bezier(0.2, 0.8, 0.2, 1)",
                   contain: "layout paint",
                 }}
-                className="w-full aspect-[7/5] grid border-t border-l border-neutral-800 dark:border-neutral-800 light:border-neutral-300 select-none bg-neutral-950/80 overflow-hidden"
+                className="w-full aspect-[7/5] grid border-t border-l border-neutral-800 dark:border-neutral-800 light:border-neutral-300 select-none bg-neutral-950/80 dark:bg-neutral-950/80 light:bg-neutral-200/50 overflow-hidden"
                 ref={gridRef}
               >
                 {gridPosters.map((poster, idx) => (
@@ -336,7 +336,7 @@ export default function ProjectsClient({ initialProjects }: ProjectsClientProps)
                   exit={{ opacity: 0 }}
                   onClick={() => setSelectedPoster(null)}
                   data-lenis-prevent
-                  className="fixed inset-0 z-[9999] bg-black/90 flex items-center justify-center p-4 sm:p-8 cursor-zoom-out overscroll-contain"
+                  className="fixed inset-0 z-[9999] bg-black/85 dark:bg-black/85 light:bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8 cursor-zoom-out overscroll-contain"
                 >
                   <motion.div
                     initial={{ scale: 0.92, opacity: 0, y: 15 }}
@@ -344,9 +344,9 @@ export default function ProjectsClient({ initialProjects }: ProjectsClientProps)
                     exit={{ scale: 0.95, opacity: 0, y: 10 }}
                     transition={{ type: "spring", stiffness: 300, damping: 28 }}
                     onClick={(e) => e.stopPropagation()}
-                    className="relative max-w-2xl max-h-[85vh] w-auto h-auto flex flex-col items-center bg-neutral-900 border border-neutral-700/80 rounded-2xl p-3 sm:p-4 shadow-2xl cursor-default overflow-hidden"
+                    className="relative max-w-2xl max-h-[85vh] w-auto h-auto flex flex-col items-center bg-neutral-900 dark:bg-neutral-900 light:bg-white border border-neutral-700/80 dark:border-neutral-700/80 light:border-neutral-200 rounded-2xl p-3 sm:p-4 shadow-2xl cursor-default overflow-hidden"
                   >
-                    <div className="relative w-full max-h-[70vh] flex items-center justify-center overflow-hidden rounded-lg bg-black/50">
+                    <div className="relative w-full max-h-[70vh] flex items-center justify-center overflow-hidden rounded-lg bg-black/50 dark:bg-black/50 light:bg-neutral-100">
                       <Image
                         src={selectedPoster.medium}
                         alt={selectedPoster.title}
@@ -357,14 +357,14 @@ export default function ProjectsClient({ initialProjects }: ProjectsClientProps)
                       />
                     </div>
 
-                    <div className="w-full flex items-center justify-between pt-3 px-2 border-t border-neutral-800 mt-3">
-                      <span className="font-narrow text-sm text-neutral-200 lowercase tracking-wide">
+                    <div className="w-full flex items-center justify-between pt-3 px-2 border-t border-neutral-800 dark:border-neutral-800 light:border-neutral-200 mt-3">
+                      <span className="font-narrow text-sm text-neutral-200 dark:text-neutral-200 light:text-neutral-800 lowercase tracking-wide">
                         {selectedPoster.title}
                       </span>
                       <button
                         type="button"
                         onClick={() => setSelectedPoster(null)}
-                        className="font-narrow text-xs px-3 py-1 rounded-full bg-neutral-800 hover:bg-neutral-700 text-neutral-300 transition-colors cursor-pointer"
+                        className="font-narrow text-xs px-3 py-1 rounded-full bg-neutral-800 dark:bg-neutral-800 light:bg-neutral-100 hover:bg-neutral-700 dark:hover:bg-neutral-700 light:hover:bg-neutral-200 text-neutral-300 dark:text-neutral-300 light:text-neutral-700 transition-colors cursor-pointer"
                       >
                         Tutup (ESC)
                       </button>

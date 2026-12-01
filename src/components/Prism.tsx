@@ -237,6 +237,11 @@ const Prism = ({
     const iResBuf = new Float32Array(2);
     const offsetPxBuf = new Float32Array(2);
 
+    const checkIsLight = () => {
+      if (typeof document === "undefined") return lightMode;
+      return document.documentElement.classList.contains("light") || lightMode;
+    };
+
     const program = new Program(gl, {
       vertex,
       fragment,
@@ -263,11 +268,21 @@ const Prism = ({
           value: 1 / ((gl.drawingBufferHeight || 1) * 0.1 * SCALE),
         },
         uTimeScale: { value: TS },
-        uLightMode: { value: lightMode ? 1.0 : 0.0 },
+        uLightMode: { value: checkIsLight() ? 1.0 : 0.0 },
         uBulge: { value: bulge },
       },
     });
     const mesh = new Mesh(gl, { geometry, program });
+
+    const themeObserver = new MutationObserver(() => {
+      if (program?.uniforms?.uLightMode) {
+        program.uniforms.uLightMode.value = checkIsLight() ? 1.0 : 0.0;
+      }
+    });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
 
     const resize = () => {
       const w = container.clientWidth || 1;
@@ -458,6 +473,7 @@ const Prism = ({
     };
 
     return () => {
+      themeObserver.disconnect();
       rafControllerRef.current = null;
       stopRAF();
       ro.disconnect();
